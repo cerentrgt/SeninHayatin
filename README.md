@@ -23,11 +23,3 @@ Anılarını sakladığın, hayallerini takip ettiğin ve not aldığın kişise
 - E-posta ve şifreyle giriş, açık ve koyu tema
 
 Anılar ve hayaller Firebase'de, notlar telefonda saklanır. Hava durumu [Open-Meteo](https://open-meteo.com) servisinden gelir.
-
-## Çalıştırma
-
-```
-flutter pub get
-flutter run
-flutter test
-```
