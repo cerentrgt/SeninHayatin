@@ -1,15 +1,33 @@
 # Senin Hayatın
-## Flutter ile yaptığım ilk uygulamamdır :) 
 
-### Uygulama Amacı </br>
-#### Uygulamam birçok özelliğe sahiptir. Not defteri ve günlük birleşimi tarzındadır. Kullanıcıları hayal kurmaya teşvik eder. Anılarını unutmaması ve kayıt altına alması için alan oluşturulmuştur.Not almaları için alan vardır. Google veya Email yoluyla kayıt olabilmektedirler.Kullanıcıya göre veri çekmektedir. Profil resmi güncellemesi vardır. Şifrelerini unuttuklarında e-maillerine mail gitmektedir. Hava durumuna bakabilmektedirler. Motivasyon verici cümleler vardır.
-#### Not alanında dinamik tema oluşturdum. Sayfaya her girdiğiniz de notlarınızın arka rengi değişmektedir. Herhangi bir alanı boş bıraktığınızda uyarı vermektedir.
+Anılarını sakladığın, hayallerini takip ettiğin ve not aldığın kişisel günlük uygulaması. Flutter ile yaptığım ilk uygulama; 2027'de baştan tasarlandı.
 
-<img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/images/images-senin-hayat%C4%B1n-icon.png" width="300" height="300">   
+<p>
+  <img src="docs/karsilama.png" width="180" alt="Karşılama ekranı">
+  <img src="docs/bugun.png" width="180" alt="Bugün ekranı">
+  <img src="docs/takvim.png" width="180" alt="Takvim">
+  <img src="docs/anilar.png" width="180" alt="Anılar">
+  <img src="docs/hayaller.png" width="180" alt="Hayaller">
+  <img src="docs/notlar.png" width="180" alt="Notlar">
+  <img src="docs/koyu-tema.png" width="180" alt="Koyu tema">
+</p>
 
+## Neler var?
 
-<img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayat%C4%B1n-home-sayfas%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-register-sayfas%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-login-sayfas%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-%C5%9Fifremi-unuttum-sayfas%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-anasayfa.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-drawer-sayfas%C4%B1.jpg" width="200" height="400">
+- **Bugün:** günün saatine göre değişen gökyüzü, günün sözü, hava durumu ve son yedi günün ruh hali
+- **Takvim:** ay ay ruh halin ve o günlerin anıları
+- **Anılar:** ruh hali ve tarih seçerek yazma, arama, geçmiş yıllarda bugün
+- **Hayaller:** hedef tarihi koyma ve gerçekleşince yıldızını doldurma
+- **Notlar:** altı renkten birini seçerek not alma ve arama
+- **Akşam hatırlatması:** seçtiğin saatte bildirim; o gün yazdıysan gelmez
+- E-posta ve şifreyle giriş, açık ve koyu tema
 
-<img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-hava-durumu-sayfas%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-uyar%C4%B1-mesaj%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-profil-sayfas%C4%B1.jpg" width="200" height="400">     <img src="https://github.com/cerentrgt/SeninHayatin/blob/master/assets/uploads/SeninHayatin-hayaller-ekran%C4%B1.jpg" width="200" height="400">
+Anılar ve hayaller Firebase'de, notlar telefonda saklanır. Hava durumu [Open-Meteo](https://open-meteo.com) servisinden gelir.
 
-#### Herhangi bir sorunuz olursa e-mail=veyselceren25@gmail.com veya instagram=cerenn_tt hesabına mesaj atabilirsiniz.
+## Çalıştırma
+
+```
+flutter pub get
+flutter run
+flutter test
+```
