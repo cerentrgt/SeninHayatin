@@ -1,45 +1,69 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'Screens/HomePage/HomeScreens/HomePage.dart';
-import 'Screens/HomePage/MyHomePage.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
-void main() async {
+import 'screens/home_shell.dart';
+import 'screens/welcome_screen.dart';
+import 'services/app_scope.dart';
+import 'services/auth_service.dart';
+import 'theme.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  final services = AppServices.live();
+  await services.theme.load();
+  await services.reminder.load();
+  runApp(MemoryNotebookApp(services: services));
+}
 
-  runApp(
-    MyApp(),
+class MemoryNotebookApp extends StatelessWidget {
+  const MemoryNotebookApp({super.key, required this.services});
+
+  final AppServices services;
+
+  @override
+  Widget build(BuildContext context) => AppScope(
+    services: services,
+    child: ValueListenableBuilder(
+      valueListenable: services.theme,
+      builder: (context, mode, _) => MaterialApp(
+        title: 'Senin Hayatın',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: mode,
+        locale: const Locale('tr'),
+        supportedLocales: const [Locale('tr')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: const AuthGate(),
+      ),
+    ),
   );
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+/// Oturum açıksa uygulamayı, değilse karşılama ekranını gösterir.
+class AuthGate extends StatefulWidget {
+  const AuthGate({super.key});
+
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: HomeBody(),
-    );
-  }
+  State<AuthGate> createState() => _AuthGateState();
 }
 
-class HomeBody extends StatelessWidget {
-  const HomeBody({Key? key}) : super(key: key);
+class _AuthGateState extends State<AuthGate> {
+  late final AuthService _auth = AppScope.of(context).auth;
+  late final Stream<AppUser?> _users = _auth.userChanges;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: StreamBuilder<User?>(
-        stream: FirebaseAuth.instance.authStateChanges(),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return MyHomePage();
-          } else {
-            return HomePage();
-          }
-        },
-      ),
-    );
-  }
+  Widget build(BuildContext context) => StreamBuilder<AppUser?>(
+    stream: _users,
+    initialData: _auth.currentUser,
+    builder: (context, snapshot) {
+      final user = snapshot.data;
+      return user == null
+          ? const WelcomeScreen()
+          // Anahtar sayesinde hesap değişince önceki hesabın ekranları kalmaz.
+          : HomeShell(key: ValueKey(user.uid), user: user);
+    },
+  );
 }
