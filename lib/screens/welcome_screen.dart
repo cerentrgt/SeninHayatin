@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/language.dart';
 import '../widgets/sky.dart';
 import 'auth_screens.dart';
 
@@ -48,18 +49,19 @@ class WelcomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Anılarını sakla, hayallerini takip et, aklındakileri not al.',
+                      'Anılarını sakla, hayallerini takip et, aklındakileri not al.'
+                          .tr,
                       style: theme.textTheme.bodyLarge?.copyWith(height: 1.4),
                     ),
                     const SizedBox(height: 24),
                     FilledButton(
                       onPressed: () => open(const RegisterScreen()),
-                      child: const Text('Hesap oluştur'),
+                      child: Text('Hesap oluştur'.tr),
                     ),
                     const SizedBox(height: 12),
                     OutlinedButton(
                       onPressed: () => open(const LoginScreen()),
-                      child: const Text('Giriş yap'),
+                      child: Text('Giriş yap'.tr),
                     ),
                   ],
                 ),

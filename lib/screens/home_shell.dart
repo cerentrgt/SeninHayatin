@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../models/dream.dart';
 import '../models/memory.dart';
 import '../models/note.dart';
@@ -40,6 +41,8 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
+    // Bekleyen bildirimler yeni dilde yeniden kurulur.
+    language.addListener(_refreshReminder);
     _reminderUpdates = _services.memories.watchAll().listen(
       (memories) {
         _latestMemories = memories;
@@ -67,6 +70,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   void dispose() {
+    language.removeListener(_refreshReminder);
     _lifecycle.dispose();
     _reminderUpdates?.cancel();
     super.dispose();
@@ -97,26 +101,26 @@ class _HomeShellState extends State<HomeShell> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.wb_twilight_outlined),
-            selectedIcon: Icon(Icons.wb_twilight),
-            label: 'Bugün',
+            icon: const Icon(Icons.wb_twilight_outlined),
+            selectedIcon: const Icon(Icons.wb_twilight),
+            label: 'Bugün'.tr,
           ),
           NavigationDestination(
-            icon: Icon(Icons.auto_stories_outlined),
-            selectedIcon: Icon(Icons.auto_stories),
-            label: 'Anılar',
+            icon: const Icon(Icons.auto_stories_outlined),
+            selectedIcon: const Icon(Icons.auto_stories),
+            label: 'Anılar'.tr,
           ),
           NavigationDestination(
-            icon: Icon(Icons.star_outline),
-            selectedIcon: Icon(Icons.star),
-            label: 'Hayaller',
+            icon: const Icon(Icons.star_outline),
+            selectedIcon: const Icon(Icons.star),
+            label: 'Hayaller'.tr,
           ),
           NavigationDestination(
-            icon: Icon(Icons.sticky_note_2_outlined),
-            selectedIcon: Icon(Icons.sticky_note_2),
-            label: 'Notlar',
+            icon: const Icon(Icons.sticky_note_2_outlined),
+            selectedIcon: const Icon(Icons.sticky_note_2),
+            label: 'Notlar'.tr,
           ),
         ],
       ),

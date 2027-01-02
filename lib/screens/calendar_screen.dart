@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../models/memory.dart';
 import '../services/app_scope.dart';
 import '../utils/dates.dart';
@@ -34,15 +35,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Takvim')),
+      appBar: AppBar(title: Text('Takvim'.tr)),
       body: StreamBuilder<List<Memory>>(
         stream: _memories,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const EmptyState(
+            return EmptyState(
               icon: Icons.cloud_off_outlined,
-              title: 'Takvim açılamadı',
-              message: 'İnternet bağlantını kontrol edip tekrar dene.',
+              title: 'Takvim açılamadı'.tr,
+              message: 'İnternet bağlantını kontrol edip tekrar dene.'.tr,
             );
           }
           final month = (snapshot.data ?? const <Memory>[])
@@ -64,7 +65,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   children: [
                     IconButton(
                       onPressed: () => _move(-1),
-                      tooltip: 'Önceki ay',
+                      tooltip: 'Önceki ay'.tr,
                       icon: const Icon(Icons.chevron_left),
                     ),
                     Expanded(
@@ -76,7 +77,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     ),
                     IconButton(
                       onPressed: _isLast ? null : () => _move(1),
-                      tooltip: 'Sonraki ay',
+                      tooltip: 'Sonraki ay'.tr,
                       icon: const Icon(Icons.chevron_right),
                     ),
                   ],
@@ -162,12 +163,15 @@ class _Summary extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     if (!loaded) return const SizedBox.shrink();
     if (memories.isEmpty) {
-      return const Text('Bu ay anı yok. Bir güne dokunup yazabilirsin.');
+      return Text('Bu ay anı yok. Bir güne dokunup yazabilirsin.'.tr);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Bu ay ${memories.length} anı', style: text.titleLarge),
+        Text(
+          'Bu ay {n} anı'.trWith({'n': memories.length}),
+          style: text.titleLarge,
+        ),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -246,7 +250,7 @@ class DayMood extends StatelessWidget {
     final isToday = day == dayOf(today);
     return Semantics(
       label:
-          '${longDate(day)}, ${weekday(day)}: ${ofDay.isEmpty ? 'anı yok' : mood?.label ?? 'anı var'}',
+          '${longDate(day)}, ${weekday(day)}: ${ofDay.isEmpty ? 'anı yok'.tr : mood?.label ?? 'anı var'.tr}',
       excludeSemantics: true,
       button: !isFuture,
       child: InkWell(

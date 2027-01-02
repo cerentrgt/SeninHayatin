@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/language.dart';
 
 void showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
@@ -11,7 +12,7 @@ Future<bool> confirm(
   required String title,
   required String message,
   required String action,
-  String cancel = 'Vazgeç',
+  String? cancel,
 }) async =>
     await showDialog<bool>(
       context: context,
@@ -21,7 +22,7 @@ Future<bool> confirm(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(cancel),
+            child: Text(cancel ?? 'Vazgeç'.tr),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -96,10 +97,10 @@ class LiveList<T> extends StatelessWidget {
     builder: (context, snapshot) {
       if (snapshot.hasError) {
         debugPrint('Liste yüklenemedi: ${snapshot.error}');
-        return const EmptyState(
+        return EmptyState(
           icon: Icons.cloud_off_outlined,
-          title: 'Kayıtların yüklenemedi',
-          message: 'İnternetini kontrol edip uygulamayı yeniden aç.',
+          title: 'Kayıtların yüklenemedi'.tr,
+          message: 'İnternetini kontrol edip uygulamayı yeniden aç.'.tr,
         );
       }
       final items = snapshot.data;

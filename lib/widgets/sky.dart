@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../theme.dart';
 
 enum DayPart {
@@ -10,9 +11,11 @@ enum DayPart {
   evening('İyi akşamlar', [Color(0xFF3F315C), Color(0xFFEE8A6E)]),
   night('İyi geceler', [Color(0xFF0E1A33), Color(0xFF1F5A62)]);
 
-  const DayPart(this.greeting, this.colors);
-  final String greeting;
+  const DayPart(this._greeting, this.colors);
+  final String _greeting;
   final List<Color> colors;
+
+  String get greeting => _greeting.tr;
 
   static DayPart of(DateTime t) => switch (t.hour) {
     >= 6 && < 11 => morning,

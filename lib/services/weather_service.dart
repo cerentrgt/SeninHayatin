@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart';
+import '../l10n/language.dart';
 
 class Weather {
   const Weather({
@@ -27,19 +28,21 @@ class Weather {
     );
   }
 
-  String get label => switch (code) {
-    0 => 'Açık',
+  String get label => _kind.tr;
+
+  String get _kind => switch (code) {
+    0 => 'Açık hava',
     1 || 2 => 'Az bulutlu',
     3 => 'Bulutlu',
     45 || 48 => 'Sisli',
     >= 51 && <= 67 || >= 80 && <= 82 => 'Yağmurlu',
     >= 71 && <= 77 || 85 || 86 => 'Karlı',
     >= 95 => 'Fırtınalı',
-    _ => 'Hava',
+    _ => 'Bulutlu',
   };
 
-  IconData get icon => switch (label) {
-    'Açık' => isDay ? Icons.wb_sunny_outlined : Icons.nightlight_outlined,
+  IconData get icon => switch (_kind) {
+    'Açık hava' => isDay ? Icons.wb_sunny_outlined : Icons.nightlight_outlined,
     'Yağmurlu' => Icons.water_drop_outlined,
     'Karlı' => Icons.ac_unit,
     'Fırtınalı' => Icons.thunderstorm_outlined,
@@ -74,15 +77,16 @@ class OpenMeteoService implements WeatherService {
         if (!askPermission) return null;
         permission = await _location.requestPermission();
         if (!_granted(permission)) {
-          throw const WeatherFailure(
-            'Hava durumu için konum izni gerekiyor. Telefonun ayarlarından açabilirsin.',
+          throw WeatherFailure(
+            'Hava durumu için konum izni gerekiyor. Telefonun ayarlarından açabilirsin.'
+                .tr,
           );
         }
       }
       if (!await _location.serviceEnabled()) {
         if (!askPermission) return null;
         if (!await _location.requestService()) {
-          throw const WeatherFailure('Konum kapalı. Açıp tekrar dene.');
+          throw WeatherFailure('Konum kapalı. Açıp tekrar dene.'.tr);
         }
       }
       final place = await _location.getLocation().timeout(
@@ -99,7 +103,7 @@ class OpenMeteoService implements WeatherService {
           )
           .timeout(const Duration(seconds: 10));
       if (response.statusCode != 200) {
-        throw WeatherFailure('Hava durumu alınamadı (${response.statusCode}).');
+        throw StateError('HTTP ${response.statusCode}');
       }
       return Weather.fromJson(
         jsonDecode(response.body) as Map<String, dynamic>,
@@ -108,8 +112,8 @@ class OpenMeteoService implements WeatherService {
       rethrow;
     } catch (e) {
       debugPrint('Hava durumu hatası: $e');
-      throw const WeatherFailure(
-        'Hava durumu alınamadı. İnternetini ve konumunu kontrol et.',
+      throw WeatherFailure(
+        'Hava durumu alınamadı. İnternetini ve konumunu kontrol et.'.tr,
       );
     }
   }

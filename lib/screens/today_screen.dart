@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/language.dart';
 import '../models/dream.dart';
 import '../models/memory.dart';
 import '../services/app_scope.dart';
@@ -128,7 +129,7 @@ class _Header extends StatelessWidget {
                       builder: (_) => const ProfileScreen(),
                     ),
                   ),
-                  tooltip: 'Profil',
+                  tooltip: 'Profil'.tr,
                   icon: UserAvatar(user: user, radius: 20),
                 ),
               ],
@@ -190,9 +191,9 @@ class _WeatherLineState extends State<_WeatherLine> {
       icon: Icon(weather?.icon ?? Icons.cloud_outlined, size: 20),
       label: Text(
         _busy
-            ? 'Hava durumuna bakılıyor…'
+            ? 'Hava durumuna bakılıyor…'.tr
             : weather == null
-            ? 'Hava durumunu göster'
+            ? 'Hava durumunu göster'.tr
             : '${weather.temperature}°, ${weather.label.toLowerCase()}',
       ),
     );
@@ -234,7 +235,7 @@ class _Mood extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (written == null) ...[
-          const _SectionTitle('Bugün nasıldı?'),
+          _SectionTitle('Bugün nasıldı?'.tr),
           Row(
             children: [
               for (final mood in Mood.values)
@@ -247,14 +248,14 @@ class _Mood extends StatelessWidget {
             ],
           ),
         ] else ...[
-          const _SectionTitle('Bugünün anısı'),
+          _SectionTitle('Bugünün anısı'.tr),
           MemoryCard(memory: written),
         ],
         const SizedBox(height: 28),
         Row(
           children: [
             Expanded(
-              child: Text('Son yedi gün', style: theme.textTheme.titleLarge),
+              child: Text('Son yedi gün'.tr, style: theme.textTheme.titleLarge),
             ),
             TextButton.icon(
               onPressed: () => Navigator.push(
@@ -262,7 +263,7 @@ class _Mood extends StatelessWidget {
                 MaterialPageRoute<void>(builder: (_) => const CalendarScreen()),
               ),
               icon: const Icon(Icons.calendar_month_outlined),
-              label: const Text('Takvim'),
+              label: Text('Takvim'.tr),
             ),
           ],
         ),
@@ -283,8 +284,10 @@ class _Mood extends StatelessWidget {
         if (past.isNotEmpty) ...[
           _SectionTitle(
             past.first.day!.year == today.year - 1
-                ? 'Geçen yıl bugün'
-                : '${today.year - past.first.day!.year} yıl önce bugün',
+                ? 'Geçen yıl bugün'.tr
+                : '{n} yıl önce bugün'.trWith({
+                    'n': today.year - past.first.day!.year,
+                  }),
           ),
           MemoryCard(memory: past.first),
           const SizedBox(height: 28),
@@ -292,7 +295,8 @@ class _Mood extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 28),
             child: Text(
-              'Bir ruh hali seçip ilk anını yaz. Seneye bugün burada karşına çıkacak.',
+              'Bir ruh hali seçip ilk anını yaz. Seneye bugün burada karşına çıkacak.'
+                  .tr,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -323,11 +327,13 @@ class _NextDream extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionTitle(dream == null ? 'Yeni bir hayal' : 'Sıradaki hayalin'),
+        _SectionTitle(
+          dream == null ? 'Yeni bir hayal'.tr : 'Sıradaki hayalin'.tr,
+        ),
         if (dream == null)
           OutlinedButton(
             onPressed: () => openDream(context),
-            child: const Text('Hayal ekle'),
+            child: Text('Hayal ekle'.tr),
           )
         else ...[
           DreamCard(dream: dream, today: today),
@@ -335,7 +341,7 @@ class _NextDream extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: TextButton(
               onPressed: onOpenDreams,
-              child: const Text('Bütün hayallerim'),
+              child: Text('Bütün hayallerim'.tr),
             ),
           ),
         ],

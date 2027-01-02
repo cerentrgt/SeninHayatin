@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../models/memory.dart';
 import '../services/app_scope.dart';
 import '../utils/dates.dart';
@@ -33,21 +34,21 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Anılar')),
+    appBar: AppBar(title: Text('Anılar'.tr)),
     floatingActionButton: FloatingActionButton.extended(
       heroTag: 'memory',
       onPressed: () => openMemory(context),
       icon: const Icon(Icons.edit_outlined),
-      label: const Text('Anı yaz'),
+      label: Text('Anı yaz'.tr),
     ),
     body: LiveList(
       stream: widget.memories,
       builder: (context, memories) {
         if (memories.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.auto_stories_outlined,
-            title: 'İlk sayfa seni bekliyor',
-            message: 'Bugün aklında kalan küçük bir şeyi yazarak başla.',
+            title: 'İlk sayfa seni bekliyor'.tr,
+            message: 'Bugün aklında kalan küçük bir şeyi yazarak başla.'.tr,
           );
         }
         final shown = memories
@@ -56,15 +57,15 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
         return Column(
           children: [
             SearchField(
-              hint: 'Anılarında ara',
+              hint: 'Anılarında ara'.tr,
               onChanged: (q) => setState(() => _query = q),
             ),
             Expanded(
               child: shown.isEmpty
-                  ? const EmptyState(
+                  ? EmptyState(
                       icon: Icons.search_off,
-                      title: 'Böyle bir anı yok',
-                      message: 'Başka bir kelimeyle ara.',
+                      title: 'Böyle bir anı yok'.tr,
+                      message: 'Başka bir kelimeyle ara.'.tr,
                     )
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
@@ -224,14 +225,14 @@ class _MemoryEditorState extends State<MemoryEditor> {
     final repository = AppScope.of(context).memories;
     final day = parseDate(_date);
     return EditorScaffold(
-      title: memory == null ? 'Yeni anı' : 'Anı',
+      title: memory == null ? 'Yeni anı'.tr : 'Anı'.tr,
       isDirty: () =>
           _title.text != (memory?.title ?? '') ||
           _text.text != (memory?.text ?? '') ||
           _date != _startDate ||
           _mood != (memory?.mood ?? widget.mood),
       validate: () =>
-          _title.text.trim().isEmpty ? 'Anına bir başlık ver' : null,
+          _title.text.trim().isEmpty ? 'Anına bir başlık ver'.tr : null,
       onSave: () => repository.save(
         Memory(
           id: memory?.id ?? '',
@@ -241,7 +242,7 @@ class _MemoryEditorState extends State<MemoryEditor> {
           mood: _mood,
         ),
       ),
-      deleteTitle: 'Bu anı silinsin mi?',
+      deleteTitle: 'Bu anı silinsin mi?'.tr,
       onDelete: memory == null ? null : () => repository.delete(memory.id),
       children: [
         Row(
@@ -260,7 +261,7 @@ class _MemoryEditorState extends State<MemoryEditor> {
         ),
         const SizedBox(height: 20),
         DateField(
-          label: 'Tarih',
+          label: 'Tarih'.tr,
           text: day == null ? _date : '${longDate(day)}, ${weekday(day)}',
           value: day,
           first: DateTime(1940),
@@ -272,7 +273,7 @@ class _MemoryEditorState extends State<MemoryEditor> {
           controller: _title,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(labelText: 'Başlık'),
+          decoration: InputDecoration(labelText: 'Başlık'.tr),
         ),
         const SizedBox(height: 16),
         TextField(
@@ -280,8 +281,8 @@ class _MemoryEditorState extends State<MemoryEditor> {
           minLines: 8,
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            labelText: 'Neler oldu?',
+          decoration: InputDecoration(
+            labelText: 'Neler oldu?'.tr,
             alignLabelWithHint: true,
           ),
         ),

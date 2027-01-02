@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show Icons;
 import 'package:flutter_test/flutter_test.dart' hide matches;
 import 'package:memory_notebook/models/dream.dart';
 import 'package:memory_notebook/models/memory.dart';
@@ -85,5 +86,6 @@ void main() {
     expect(parse(-0.6, 73).temperature, -1);
     expect(parse(-0.6, 73).label, 'Karlı');
     expect(parse(5, 61).label, 'Yağmurlu');
+    expect(parse(5, 0).icon, Icons.wb_sunny_outlined);
   });
 }

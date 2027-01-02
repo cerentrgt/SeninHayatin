@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import 'common.dart';
 
 /// Anı, hayal ve not düzenleme ekranlarının ortak iskeleti: kaydeder, siler ve
@@ -59,7 +60,7 @@ class _EditorScaffoldState extends State<EditorScaffold> {
     if (problem != null) return setState(() => _problem = problem);
     await _run(
       widget.onSave,
-      'Kaydedilemedi. Yazdıkların burada, tekrar dene.',
+      'Kaydedilemedi. Yazdıkların burada, tekrar dene.'.tr,
     );
   }
 
@@ -67,10 +68,10 @@ class _EditorScaffoldState extends State<EditorScaffold> {
     final yes = await confirm(
       context,
       title: widget.deleteTitle,
-      message: 'Sildikten sonra geri alamazsın.',
-      action: 'Sil',
+      message: 'Sildikten sonra geri alamazsın.'.tr,
+      action: 'Sil'.tr,
     );
-    if (yes) await _run(widget.onDelete!, 'Silinemedi. Tekrar dene.');
+    if (yes) await _run(widget.onDelete!, 'Silinemedi. Tekrar dene.'.tr);
   }
 
   @override
@@ -82,10 +83,10 @@ class _EditorScaffoldState extends State<EditorScaffold> {
           !widget.isDirty() ||
           await confirm(
             context,
-            title: 'Kaydetmeden çıkılsın mı?',
-            message: 'Yazdıkların kaybolur.',
-            action: 'Çık',
-            cancel: 'Yazmaya devam et',
+            title: 'Kaydetmeden çıkılsın mı?'.tr,
+            message: 'Yazdıkların kaybolur.'.tr,
+            action: 'Çık'.tr,
+            cancel: 'Yazmaya devam et'.tr,
           );
       if (leave && context.mounted) Navigator.pop(context);
     },
@@ -99,7 +100,7 @@ class _EditorScaffoldState extends State<EditorScaffold> {
             IconButton(
               onPressed: _busy ? null : _delete,
               icon: const Icon(Icons.delete_outline),
-              tooltip: 'Sil',
+              tooltip: 'Sil'.tr,
             ),
         ],
       ),
@@ -131,7 +132,7 @@ class _EditorScaffoldState extends State<EditorScaffold> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _busy ? null : _save,
-                  child: Text(_busy ? 'Kaydediliyor…' : 'Kaydet'),
+                  child: Text(_busy ? 'Kaydediliyor…'.tr : 'Kaydet'.tr),
                 ),
               ),
             ),
@@ -191,7 +192,7 @@ class DateField extends StatelessWidget {
             : IconButton(
                 onPressed: onClear,
                 icon: const Icon(Icons.close),
-                tooltip: 'Tarihi kaldır',
+                tooltip: 'Tarihi kaldır'.tr,
               ),
       ),
       child: Text(text),

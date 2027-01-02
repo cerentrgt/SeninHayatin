@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../services/app_scope.dart';
 import '../services/auth_service.dart';
 import '../services/reminder_service.dart';
@@ -64,9 +65,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _signOut() async {
     final yes = await confirm(
       context,
-      title: 'Çıkış yapılsın mı?',
-      message: 'Kayıtların silinmez, tekrar girince burada olur.',
-      action: 'Çıkış yap',
+      title: 'Çıkış yapılsın mı?'.tr,
+      message: 'Kayıtların silinmez, tekrar girince burada olur.'.tr,
+      action: 'Çıkış yap'.tr,
     );
     if (!yes || !mounted) return;
     Navigator.popUntil(context, (r) => r.isFirst);
@@ -78,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
+      appBar: AppBar(title: Text('Profil'.tr)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -91,7 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _user.name.isEmpty ? 'Adını ekle' : _user.name,
+                      _user.name.isEmpty ? 'Adını ekle'.tr : _user.name,
                       style: theme.textTheme.titleLarge,
                     ),
                     const SizedBox(height: 2),
@@ -101,39 +102,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               IconButton(
                 onPressed: _rename,
-                tooltip: 'Adını değiştir',
+                tooltip: 'Adını değiştir'.tr,
                 icon: const Icon(Icons.edit_outlined),
               ),
             ],
           ),
           const SizedBox(height: 32),
-          Text('Görünüm', style: theme.textTheme.titleLarge),
+          Text('Görünüm'.tr, style: theme.textTheme.titleLarge),
           const SizedBox(height: 12),
           ValueListenableBuilder(
             valueListenable: _services.theme,
             builder: (context, mode, _) => SegmentedButton<ThemeMode>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: ThemeMode.light, label: Text('Açık')),
-                ButtonSegment(value: ThemeMode.dark, label: Text('Koyu')),
-                ButtonSegment(value: ThemeMode.system, label: Text('Telefon')),
+              segments: [
+                ButtonSegment(value: ThemeMode.light, label: Text('Açık'.tr)),
+                ButtonSegment(value: ThemeMode.dark, label: Text('Koyu'.tr)),
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  label: Text('Telefon'.tr),
+                ),
               ],
               selected: {mode},
               onSelectionChanged: (s) => _services.theme.choose(s.first),
             ),
           ),
           const SizedBox(height: 32),
-          const _ReminderTile(),
-          const SizedBox(height: 32),
-          Text('Kayıtların nerede?', style: theme.textTheme.titleLarge),
-          const SizedBox(height: 8),
-          const Text(
-            'Anıların ve hayallerin hesabında saklanır, başka telefondan girince de görünür. '
-            'Notların yalnızca bu telefonda durur; uygulamayı kaldırırsan silinir.',
-            style: TextStyle(height: 1.5),
+          Text('Dil'.tr, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 12),
+          SegmentedButton<AppLanguage?>(
+            showSelectedIcon: false,
+            segments: [
+              for (final l in AppLanguage.values)
+                ButtonSegment(value: l, label: Text(l.label)),
+              ButtonSegment(value: null, label: Text('Telefon'.tr)),
+            ],
+            selected: {language.chosen},
+            onSelectionChanged: (s) => language.choose(s.first),
           ),
           const SizedBox(height: 32),
-          OutlinedButton(onPressed: _signOut, child: const Text('Çıkış yap')),
+          const _ReminderTile(),
+          const SizedBox(height: 32),
+          Text('Kayıtların nerede?'.tr, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(
+            'Anıların ve hayallerin hesabında saklanır, başka telefondan girince de görünür. Notların yalnızca bu telefonda durur; uygulamayı kaldırırsan silinir.'
+                .tr,
+            style: const TextStyle(height: 1.5),
+          ),
+          const SizedBox(height: 32),
+          OutlinedButton(onPressed: _signOut, child: Text('Çıkış yap'.tr)),
         ],
       ),
     );
@@ -165,20 +182,20 @@ class _NameDialogState extends State<_NameDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Adını değiştir'),
+    title: Text('Adını değiştir'.tr),
     content: TextField(
       controller: _name,
       autofocus: true,
       textCapitalization: TextCapitalization.words,
       onSubmitted: (_) => _save(),
-      decoration: const InputDecoration(labelText: 'Adın'),
+      decoration: InputDecoration(labelText: 'Adın'.tr),
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Vazgeç'),
+        child: Text('Vazgeç'.tr),
       ),
-      TextButton(onPressed: _save, child: const Text('Kaydet')),
+      TextButton(onPressed: _save, child: Text('Kaydet'.tr)),
     ],
   );
 }
@@ -195,11 +212,12 @@ class _ReminderTile extends StatelessWidget {
         await reminder.turnOff();
       } else if (!await reminder.turnOn(time)) {
         problem =
-            'Bildirim izni kapalı. Telefonun ayarlarından Senin Hayatın için açabilirsin.';
+            'Bildirim izni kapalı. Telefonun ayarlarından Senin Hayatın için açabilirsin.'
+                .tr;
       }
     } catch (e) {
       debugPrint('Hatırlatma ayarlanamadı: $e');
-      problem = 'Hatırlatma ayarlanamadı. Tekrar dene.';
+      problem = 'Hatırlatma ayarlanamadı. Tekrar dene.'.tr;
     }
     if (problem != null && context.mounted) showMessage(context, problem);
   }
@@ -208,7 +226,7 @@ class _ReminderTile extends StatelessWidget {
     final time = await showTimePicker(
       context: context,
       initialTime: current,
-      helpText: 'Hatırlatma saati',
+      helpText: 'Hatırlatma saati'.tr,
     );
     if (time != null && context.mounted) await _set(context, time);
   }
@@ -223,8 +241,8 @@ class _ReminderTile extends StatelessWidget {
         children: [
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text('Akşam hatırlatması', style: text.titleLarge),
-            subtitle: const Text('O gün anı yazdıysan bildirim gelmez.'),
+            title: Text('Akşam hatırlatması'.tr, style: text.titleLarge),
+            subtitle: Text('O gün anı yazdıysan bildirim gelmez.'.tr),
             value: time != null,
             onChanged: (on) =>
                 _set(context, on ? ReminderSetting.defaultTime : null),
@@ -236,7 +254,9 @@ class _ReminderTile extends StatelessWidget {
                 onPressed: () => _pick(context, time),
                 style: TextButton.styleFrom(padding: EdgeInsets.zero),
                 icon: const Icon(Icons.schedule),
-                label: Text('Her gün ${time.format(context)}'),
+                label: Text(
+                  'Her gün {time}'.trWith({'time': time.format(context)}),
+                ),
               ),
             ),
         ],

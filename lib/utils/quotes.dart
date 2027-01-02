@@ -1,3 +1,5 @@
+import '../l10n/language.dart';
+
 const _quotes = [
   'Gelecek, hayallerinin peşini bırakmayanlarındır.',
   'Hayallerinin son kullanma tarihi yok. Derin bir nefes al ve yeniden dene.',
@@ -14,5 +16,6 @@ const _quotes = [
 /// Aynı gün içinde hep aynı sözü verir.
 String quoteOf(DateTime day) =>
     _quotes[DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
-        Duration.millisecondsPerDay %
-        _quotes.length];
+            Duration.millisecondsPerDay %
+            _quotes.length]
+        .tr;

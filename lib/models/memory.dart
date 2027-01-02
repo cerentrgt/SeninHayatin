@@ -1,3 +1,4 @@
+import '../l10n/language.dart';
 import '../utils/dates.dart';
 
 enum Mood {
@@ -7,9 +8,11 @@ enum Mood {
   tired('😴', 'Yorgun'),
   sad('😢', 'Üzgün');
 
-  const Mood(this.emoji, this.label);
+  const Mood(this.emoji, this._label);
   final String emoji;
-  final String label;
+  final String _label;
+
+  String get label => _label.tr;
 
   static Mood? byName(Object? name) =>
       values.where((m) => m.name == name).firstOrNull;

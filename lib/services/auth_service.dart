@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import '../l10n/language.dart';
 
 class AppUser {
   const AppUser({
@@ -38,18 +39,19 @@ String authErrorMessage(String code) => switch (code) {
   'invalid-credential' ||
   'wrong-password' ||
   'user-not-found' ||
-  'INVALID_LOGIN_CREDENTIALS' => 'E-posta veya şifre yanlış.',
+  'INVALID_LOGIN_CREDENTIALS' => 'E-posta veya şifre yanlış.'.tr,
   'email-already-in-use' =>
-    'Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.',
-  'weak-password' => 'Bu şifre çok zayıf. En az 6 karakter kullan.',
-  'invalid-email' => 'E-posta adresi geçerli görünmüyor.',
-  'user-disabled' => 'Bu hesap kapatılmış.',
+    'Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.'.tr,
+  'weak-password' => 'Bu şifre çok zayıf. En az 6 karakter kullan.'.tr,
+  'invalid-email' => 'E-posta adresi geçerli görünmüyor.'.tr,
+  'user-disabled' => 'Bu hesap kapatılmış.'.tr,
   'too-many-requests' =>
-    'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',
-  'network-request-failed' => 'İnternete bağlanılamadı. Bağlantını kontrol et.',
+    'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.'.tr,
+  'network-request-failed' =>
+    'İnternete bağlanılamadı. Bağlantını kontrol et.'.tr,
   'account-exists-with-different-credential' =>
-    'Bu e-posta başka bir giriş yöntemiyle kayıtlı.',
-  _ => 'Bir şeyler ters gitti. Tekrar dene. ($code)',
+    'Bu e-posta başka bir giriş yöntemiyle kayıtlı.'.tr,
+  _ => '${'Bir şeyler ters gitti. Tekrar dene.'.tr} ($code)',
 };
 
 class FirebaseAuthService implements AuthService {

@@ -4,6 +4,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_10y.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
+import '../l10n/language.dart';
 
 /// Bir sonraki hatırlatma anı. Bugün anı yazıldıysa ya da saat geçtiyse yarın.
 DateTime nextReminder(DateTime now, TimeOfDay time, {required bool skipToday}) {
@@ -86,8 +87,8 @@ class NotificationScheduler implements ReminderScheduler {
     for (var i = 0; i < _days; i++) {
       await _plugin.zonedSchedule(
         id: i,
-        title: 'Bugün nasıldı?',
-        body: 'Aklında kalan küçük bir şeyi yaz, seneye karşına çıksın.',
+        title: 'Bugün nasıldı?'.tr,
+        body: 'Aklında kalan küçük bir şeyi yaz, seneye karşına çıksın.'.tr,
         scheduledDate: tz.TZDateTime(
           tz.local,
           first.year,
@@ -96,13 +97,13 @@ class NotificationScheduler implements ReminderScheduler {
           first.hour,
           first.minute,
         ),
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'evening_reminder',
-            'Akşam hatırlatması',
-            channelDescription: 'Günlüğünü yazman için günde bir hatırlatma',
+            'Akşam hatırlatması'.tr,
+            channelDescription: 'Günlüğünü yazman için günde bir hatırlatma'.tr,
           ),
-          iOS: DarwinNotificationDetails(),
+          iOS: const DarwinNotificationDetails(),
         ),
         androidScheduleMode: exact
             ? AndroidScheduleMode.exactAllowWhileIdle

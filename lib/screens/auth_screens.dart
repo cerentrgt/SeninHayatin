@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../services/app_scope.dart';
 import '../services/auth_service.dart';
 import '../widgets/common.dart';
 
 String? _emailProblem(String? value) {
   final email = value?.trim() ?? '';
-  if (email.isEmpty) return 'E-posta adresini yaz';
+  if (email.isEmpty) return 'E-posta adresini yaz'.tr;
   return RegExp(r'^\S+@\S+\.\S+$').hasMatch(email)
       ? null
-      : 'E-posta adresi geçerli görünmüyor';
+      : 'E-posta adresi geçerli görünmüyor'.tr;
 }
 
 /// Giriş, kayıt ve şifre sıfırlama formlarının ortak davranışı.
@@ -46,7 +47,7 @@ mixin _AuthForm<T extends StatefulWidget> on State<T> {
       problem = e.message;
     } catch (e) {
       debugPrint('Giriş işlemi başarısız: $e');
-      problem = 'Bir şeyler ters gitti. Tekrar dene.';
+      problem = 'Bir şeyler ters gitti. Tekrar dene.'.tr;
     }
     if (!mounted) return;
     setState(() {
@@ -99,7 +100,7 @@ mixin _AuthForm<T extends StatefulWidget> on State<T> {
     autofillHints: const [AutofillHints.email],
     textInputAction: TextInputAction.next,
     autocorrect: false,
-    decoration: const InputDecoration(labelText: 'E-posta'),
+    decoration: InputDecoration(labelText: 'E-posta'.tr),
   );
 
   Widget errorText() => error == null
@@ -153,20 +154,20 @@ class _PasswordFieldState extends State<_PasswordField> {
     ],
     onFieldSubmitted: (_) => widget.onSubmitted(),
     validator: (value) {
-      if (value == null || value.isEmpty) return 'Şifreni yaz';
+      if (value == null || value.isEmpty) return 'Şifreni yaz'.tr;
       return widget.isNew && value.length < 6
-          ? 'Şifre en az 6 karakter olmalı'
+          ? 'Şifre en az 6 karakter olmalı'.tr
           : null;
     },
     decoration: InputDecoration(
-      labelText: 'Şifre',
-      helperText: widget.isNew ? 'En az 6 karakter' : null,
+      labelText: 'Şifre'.tr,
+      helperText: widget.isNew ? 'En az 6 karakter'.tr : null,
       suffixIcon: IconButton(
         onPressed: () => setState(() => _hidden = !_hidden),
         icon: Icon(
           _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
         ),
-        tooltip: _hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
+        tooltip: _hidden ? 'Şifreyi göster'.tr : 'Şifreyi gizle'.tr,
       ),
     ),
   );
@@ -184,8 +185,8 @@ class _LoginScreenState extends State<LoginScreen> with _AuthForm {
 
   @override
   Widget build(BuildContext context) => form(
-    title: 'Tekrar hoş geldin',
-    subtitle: 'Kaldığın yerden devam et.',
+    title: 'Tekrar hoş geldin'.tr,
+    subtitle: 'Kaldığın yerden devam et.'.tr,
     children: [
       emailField(),
       const SizedBox(height: 16),
@@ -199,11 +200,11 @@ class _LoginScreenState extends State<LoginScreen> with _AuthForm {
               builder: (_) => ResetPasswordScreen(email: email.text.trim()),
             ),
           ),
-          child: const Text('Şifremi unuttum'),
+          child: Text('Şifremi unuttum'.tr),
         ),
       ),
       errorText(),
-      submitButton('Giriş yap', _submit),
+      submitButton('Giriş yap'.tr, _submit),
     ],
   );
 }
@@ -230,23 +231,23 @@ class _RegisterScreenState extends State<RegisterScreen> with _AuthForm {
 
   @override
   Widget build(BuildContext context) => form(
-    title: 'Hesap oluştur',
-    subtitle: 'Anıların yalnızca senin hesabında görünür.',
+    title: 'Hesap oluştur'.tr,
+    subtitle: 'Anıların yalnızca senin hesabında görünür.'.tr,
     children: [
       TextFormField(
         controller: _name,
-        validator: (v) => v == null || v.trim().isEmpty ? 'Adını yaz' : null,
+        validator: (v) => v == null || v.trim().isEmpty ? 'Adını yaz'.tr : null,
         textCapitalization: TextCapitalization.words,
         textInputAction: TextInputAction.next,
         autofillHints: const [AutofillHints.name],
-        decoration: const InputDecoration(labelText: 'Adın'),
+        decoration: InputDecoration(labelText: 'Adın'.tr),
       ),
       const SizedBox(height: 16),
       emailField(),
       const SizedBox(height: 16),
       _PasswordField(controller: password, isNew: true, onSubmitted: _submit),
       errorText(),
-      submitButton('Hesap oluştur', _submit),
+      submitButton('Hesap oluştur'.tr, _submit),
     ],
   );
 }
@@ -270,19 +271,21 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
 
   @override
   Widget build(BuildContext context) => form(
-    title: 'Şifreni sıfırla',
-    subtitle: 'E-postana yeni şifre belirlemen için bir bağlantı gönderelim.',
+    title: 'Şifreni sıfırla'.tr,
+    subtitle:
+        'E-postana yeni şifre belirlemen için bir bağlantı gönderelim.'.tr,
     children: [
       emailField(),
       errorText(),
       submitButton(
-        'Bağlantı gönder',
+        'Bağlantı gönder'.tr,
         () => submit(
           () => auth.sendPasswordReset(email.text.trim()),
           onDone: () {
             showMessage(
               context,
-              'Bu e-postayla bir hesap varsa bağlantı gönderildi. Spam klasörüne de bak.',
+              'Bu e-postayla bir hesap varsa bağlantı gönderildi. Spam klasörüne de bak.'
+                  .tr,
             );
             Navigator.pop(context);
           },

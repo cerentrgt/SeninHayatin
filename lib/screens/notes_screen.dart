@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../models/note.dart';
 import '../services/app_scope.dart';
 import '../theme.dart';
@@ -26,22 +27,23 @@ class _NotesScreenState extends State<NotesScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Notlar')),
+    appBar: AppBar(title: Text('Notlar'.tr)),
     floatingActionButton: FloatingActionButton.extended(
       heroTag: 'note',
       onPressed: () => openNote(context),
       icon: const Icon(Icons.add),
-      label: const Text('Not al'),
+      label: Text('Not al'.tr),
     ),
     body: LiveList(
       stream: widget.notes,
       builder: (context, notes) {
         if (notes.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.sticky_note_2_outlined,
-            title: 'Aklında kalmasın',
+            title: 'Aklında kalmasın'.tr,
             message:
-                'Alışveriş listesi, bir fikir, unutmaman gereken bir şey: buraya yaz.',
+                'Alışveriş listesi, bir fikir, unutmaman gereken bir şey: buraya yaz.'
+                    .tr,
           );
         }
         final shown = notes
@@ -50,15 +52,15 @@ class _NotesScreenState extends State<NotesScreen> {
         return Column(
           children: [
             SearchField(
-              hint: 'Notlarında ara',
+              hint: 'Notlarında ara'.tr,
               onChanged: (q) => setState(() => _query = q),
             ),
             Expanded(
               child: shown.isEmpty
-                  ? const EmptyState(
+                  ? EmptyState(
                       icon: Icons.search_off,
-                      title: 'Böyle bir not yok',
-                      message: 'Başka bir kelimeyle ara.',
+                      title: 'Böyle bir not yok'.tr,
+                      message: 'Başka bir kelimeyle ara.'.tr,
                     )
                   : SingleChildScrollView(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
@@ -171,14 +173,14 @@ class _NoteEditorState extends State<NoteEditor> {
       contentPadding: EdgeInsets.zero,
     );
     return EditorScaffold(
-      title: note == null ? 'Yeni not' : 'Not',
+      title: note == null ? 'Yeni not'.tr : 'Not'.tr,
       background: AppColors.note(context, _color),
       isDirty: () =>
           _title.text != (note?.title ?? '') ||
           _content.text != (note?.content ?? '') ||
           _color != (note?.color ?? 0),
       validate: () => _title.text.trim().isEmpty && _content.text.trim().isEmpty
-          ? 'Kaydetmek için bir şeyler yaz'
+          ? 'Kaydetmek için bir şeyler yaz'.tr
           : null,
       onSave: () => repository.save(
         Note(
@@ -188,7 +190,7 @@ class _NoteEditorState extends State<NoteEditor> {
           color: _color,
         ),
       ),
-      deleteTitle: 'Bu not silinsin mi?',
+      deleteTitle: 'Bu not silinsin mi?'.tr,
       onDelete: note == null ? null : () => repository.delete(note.id),
       children: [
         Row(
@@ -198,7 +200,7 @@ class _NoteEditorState extends State<NoteEditor> {
                 selected: i == _color,
                 child: IconButton(
                   onPressed: () => setState(() => _color = i),
-                  tooltip: _colorNames[i],
+                  tooltip: _colorNames[i].tr,
                   icon: Container(
                     width: 30,
                     height: 30,
@@ -223,7 +225,7 @@ class _NoteEditorState extends State<NoteEditor> {
           style: theme.textTheme.headlineSmall,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.next,
-          decoration: plain.copyWith(hintText: 'Başlık'),
+          decoration: plain.copyWith(hintText: 'Başlık'.tr),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -232,7 +234,7 @@ class _NoteEditorState extends State<NoteEditor> {
           maxLines: null,
           style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
           textCapitalization: TextCapitalization.sentences,
-          decoration: plain.copyWith(hintText: 'Notunu yaz'),
+          decoration: plain.copyWith(hintText: 'Notunu yaz'.tr),
         ),
       ],
     );

@@ -21,5 +21,6 @@ Anılarını sakladığın, hayallerini takip ettiğin ve not aldığın kişise
 - **Notlar:** altı renkten birini seçerek not alma ve arama
 - **Akşam hatırlatması:** seçtiğin saatte bildirim; o gün yazdıysan gelmez
 - E-posta ve şifreyle giriş, açık ve koyu tema
+- **Türkçe ve İngilizce:** telefonun dilini izler, profilden değişir
 
 Anılar ve hayaller Firebase'de, notlar telefonda saklanır. Hava durumu [Open-Meteo](https://open-meteo.com) servisinden gelir.

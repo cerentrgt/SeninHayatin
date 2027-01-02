@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/language.dart';
 import '../models/dream.dart';
 import '../services/app_scope.dart';
 import '../utils/dates.dart';
@@ -19,11 +20,11 @@ String timeLeft(DateTime target, DateTime today) {
     target.day,
   ).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
   return switch (days) {
-    0 => 'Hedef bugün',
-    1 => 'Yarın',
-    > 1 && < 60 => '$days gün kaldı',
-    >= 60 => '${days ~/ 30} ay kaldı',
-    _ => 'Hedef tarihi geçti, yeni bir tarih seçebilirsin',
+    0 => 'Hedef bugün'.tr,
+    1 => 'Yarın'.tr,
+    > 1 && < 60 => '{n} gün kaldı'.trWith({'n': days}),
+    >= 60 => '{n} ay kaldı'.trWith({'n': days ~/ 30}),
+    _ => 'Hedef tarihi geçti, yeni bir tarih seçebilirsin'.tr,
   };
 }
 
@@ -34,22 +35,23 @@ class DreamsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Hayaller')),
+    appBar: AppBar(title: Text('Hayaller'.tr)),
     floatingActionButton: FloatingActionButton.extended(
       heroTag: 'dream',
       onPressed: () => openDream(context),
       icon: const Icon(Icons.add),
-      label: const Text('Hayal ekle'),
+      label: Text('Hayal ekle'.tr),
     ),
     body: LiveList(
       stream: dreams,
       builder: (context, dreams) {
         if (dreams.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.star_outline,
-            title: 'Neyi hayal ediyorsun?',
+            title: 'Neyi hayal ediyorsun?'.tr,
             message:
-                'Küçük ya da büyük fark etmez. Yaz, gerçekleşince yıldızını doldur.',
+                'Küçük ya da büyük fark etmez. Yaz, gerçekleşince yıldızını doldur.'
+                    .tr,
           );
         }
         final done = dreams.where((d) => d.isDone).length;
@@ -59,8 +61,11 @@ class DreamsScreen extends StatelessWidget {
           children: [
             Text(
               done == 0
-                  ? '${dreams.length} hayalin var'
-                  : '${dreams.length} hayalinden $done tanesi gerçekleşti',
+                  ? '{n} hayalin var'.trWith({'n': dreams.length})
+                  : '{n} hayalinden {done} tanesi gerçekleşti'.trWith({
+                      'n': dreams.length,
+                      'done': done,
+                    }),
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 16),
@@ -90,13 +95,13 @@ class DreamCard extends StatelessWidget {
       ).dreams.save(dream.withDone(dream.isDone ? null : dayOf(today)));
       if (!dream.isDone) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Hayalin gerçek oldu! 🎉')),
+          SnackBar(content: Text('Hayalin gerçek oldu! 🎉'.tr)),
         );
       }
     } catch (e) {
       debugPrint('Hayal güncellenemedi: $e');
       messenger.showSnackBar(
-        const SnackBar(content: Text('Kaydedilemedi. Tekrar dene.')),
+        SnackBar(content: Text('Kaydedilemedi. Tekrar dene.'.tr)),
       );
     }
   }
@@ -105,7 +110,9 @@ class DreamCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final detail = dream.isDone
-        ? '${longDate(dream.doneOn!)} tarihinde gerçekleşti'
+        ? '{date} tarihinde gerçekleşti'.trWith({
+            'date': longDate(dream.doneOn!),
+          })
         : dream.target == null
         ? null
         : timeLeft(dream.target!, today);
@@ -119,8 +126,8 @@ class DreamCard extends StatelessWidget {
               IconButton(
                 onPressed: () => _toggle(context),
                 tooltip: dream.isDone
-                    ? 'Gerçekleşmedi olarak işaretle'
-                    : 'Gerçekleşti olarak işaretle',
+                    ? 'Gerçekleşmedi olarak işaretle'.tr
+                    : 'Gerçekleşti olarak işaretle'.tr,
                 icon: Icon(
                   dream.isDone ? Icons.star : Icons.star_outline,
                   size: 28,
@@ -185,12 +192,12 @@ class _DreamEditorState extends State<DreamEditor> {
     final repository = AppScope.of(context).dreams;
     final today = dayOf(DateTime.now());
     return EditorScaffold(
-      title: dream == null ? 'Yeni hayal' : 'Hayal',
+      title: dream == null ? 'Yeni hayal'.tr : 'Hayal'.tr,
       isDirty: () =>
           _text.text != (dream?.text ?? '') ||
           _target != dream?.target ||
           _doneOn != dream?.doneOn,
-      validate: () => _text.text.trim().isEmpty ? 'Hayalini yaz' : null,
+      validate: () => _text.text.trim().isEmpty ? 'Hayalini yaz'.tr : null,
       onSave: () => repository.save(
         Dream(
           id: dream?.id ?? '',
@@ -199,7 +206,7 @@ class _DreamEditorState extends State<DreamEditor> {
           doneOn: _doneOn,
         ),
       ),
-      deleteTitle: 'Bu hayal silinsin mi?',
+      deleteTitle: 'Bu hayal silinsin mi?'.tr,
       onDelete: dream == null ? null : () => repository.delete(dream.id),
       children: [
         TextField(
@@ -207,15 +214,15 @@ class _DreamEditorState extends State<DreamEditor> {
           minLines: 3,
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            labelText: 'Hayalin ne?',
+          decoration: InputDecoration(
+            labelText: 'Hayalin ne?'.tr,
             alignLabelWithHint: true,
           ),
         ),
         const SizedBox(height: 16),
         DateField(
-          label: 'Hedef tarihi (isteğe bağlı)',
-          text: _target == null ? 'Tarih seç' : longDate(_target!),
+          label: 'Hedef tarihi (isteğe bağlı)'.tr,
+          text: _target == null ? 'Tarih seç'.tr : longDate(_target!),
           value: _target,
           first: today,
           last: DateTime(today.year + 50),
@@ -227,7 +234,7 @@ class _DreamEditorState extends State<DreamEditor> {
         const SizedBox(height: 8),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Gerçekleşti'),
+          title: Text('Gerçekleşti'.tr),
           subtitle: _doneOn == null ? null : Text(longDate(_doneOn!)),
           value: _doneOn != null,
           onChanged: (on) =>
